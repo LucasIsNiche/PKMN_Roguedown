@@ -30,7 +30,8 @@ is active. The health endpoint is `http://localhost:3000/healthz`.
    action. Do not use **Create new service** from the project overview.
 3. Connect this repository and select the branch containing `render.yaml`.
    The Blueprint assigns its web service to the `PKMN_Roguedown` project's
-   `production` environment on the Free plan.
+   `production` environment on the Free plan. Each commit pushed to that
+   branch triggers a Render deploy.
 4. Review the proposed changes before deploying. The Free service can spin down
    after 15 minutes without inbound traffic and may take about a minute to wake
    when a new request arrives. It is not always-on.
