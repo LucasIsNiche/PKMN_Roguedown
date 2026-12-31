@@ -1,8 +1,12 @@
-services:
-  - type: web
-    name: pkmn-roguedown
-    runtime: node
-    plan: free
-    buildCommand: npm ci && npm run build
-    startCommand: npm start
-    healthCheckPath: /healthz
+projects:
+  - name: PKMN_Roguedown
+    environments:
+      - name: production
+        services:
+          - type: web
+            name: pkmn-roguedown
+            runtime: node
+            plan: free
+            buildCommand: npm ci && npm run build
+            startCommand: npm start
+            healthCheckPath: /healthz

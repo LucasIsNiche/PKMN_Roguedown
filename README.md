@@ -26,13 +26,15 @@ is active. The health endpoint is `http://localhost:3000/healthz`.
 ## Deploy to Render
 
 1. Push this project to a Git repository supported by Render.
-2. In the Render project you want to use, create a Blueprint and select that
-   repository. Render reads the root `render.yaml` and provisions one Node web
-   service on the Free plan.
-3. The Free service can spin down after 15 minutes without inbound traffic and
-   may take about a minute to wake when a new request arrives. It is not
-   always-on.
-4. After deployment, open the generated `onrender.com` URL. The page should
+2. In the Render Dashboard, use the workspace-level **+ New > Blueprint**
+   action. Do not use **Create new service** from the project overview.
+3. Connect this repository and select the branch containing `render.yaml`.
+   The Blueprint assigns its web service to the `PKMN_Roguedown` project's
+   `production` environment on the Free plan.
+4. Review the proposed changes before deploying. The Free service can spin down
+   after 15 minutes without inbound traffic and may take about a minute to wake
+   when a new request arrives. It is not always-on.
+5. After deployment, open the generated `onrender.com` URL. The page should
    show that the realtime server is connected.
 
 The server binds to `0.0.0.0` using Render's `PORT` environment variable, serves
