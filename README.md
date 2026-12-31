@@ -26,11 +26,12 @@ is active. The health endpoint is `http://localhost:3000/healthz`.
 ## Deploy to Render
 
 1. Push this project to a Git repository supported by Render.
-2. In Render, create a Blueprint and select that repository. Render reads the
-   root `render.yaml` and provisions one Node web service.
-3. Review the Blueprint and confirm the paid `0.5c-512mb` compute plan before
-   creating the service. A Free web service can spin down after inactivity and
-   does not meet the always-on requirement.
+2. In the Render project you want to use, create a Blueprint and select that
+   repository. Render reads the root `render.yaml` and provisions one Node web
+   service on the Free plan.
+3. The Free service can spin down after 15 minutes without inbound traffic and
+   may take about a minute to wake when a new request arrives. It is not
+   always-on.
 4. After deployment, open the generated `onrender.com` URL. The page should
    show that the realtime server is connected.
 
