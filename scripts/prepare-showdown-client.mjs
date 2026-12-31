@@ -19,7 +19,12 @@ if (!configScriptPattern.test(indexHtml)) {
 }
 
 await rm(publishDirectory, { recursive: true, force: true });
-await cp(clientSite, publishDirectory, { recursive: true, dereference: true });
+const clientConfig = path.join(clientSite, "config");
+await cp(clientSite, publishDirectory, {
+  recursive: true,
+  dereference: true,
+  filter: source => path.resolve(source) !== clientConfig
+});
 const publishConfig = path.join(publishDirectory, "config");
 const sourceConfig = path.join(clientRoot, "config");
 await mkdir(publishConfig, { recursive: true });
