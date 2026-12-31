@@ -8,6 +8,18 @@ projects:
             runtime: node
             plan: free
             autoDeployTrigger: commit
-            buildCommand: npm ci && npm run build
-            startCommand: npm start
-            healthCheckPath: /healthz
+            buildCommand: npm run build:server
+            startCommand: cd showdown-server && node pokemon-showdown start --skip-build $PORT
+            healthCheckPath: /showdown/info
+          - type: web
+            name: pkmn-roguedown-client
+            runtime: static
+            autoDeployTrigger: commit
+            buildCommand: npm run build:client
+            staticPublishPath: showdown-static
+            envVars:
+              - key: SHOWDOWN_SERVER_HOST
+                fromService:
+                  name: pkmn-roguedown
+                  type: web
+                  envVarKey: RENDER_EXTERNAL_HOSTNAME

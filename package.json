@@ -3,24 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "description": "Code-name project for a multiplayer Pokémon Showdown roguelike.",
-  "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=24.12.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && vite build",
-    "check": "tsc --noEmit -p tsconfig.json",
-    "start": "node dist/server/index.js"
-  },
-  "dependencies": {
-    "express": "^5.1.0",
-    "socket.io": "^4.8.1",
-    "socket.io-client": "^4.8.1"
-  },
-  "devDependencies": {
-    "@types/express": "^5.0.3",
-    "@types/node": "^22.15.30",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.5"
+    "build:client": "npm ci --prefix showdown-client && node showdown-client/build && node scripts/prepare-showdown-client.mjs",
+    "build:server": "node scripts/build-showdown-server.mjs",
+    "start:server": "cd showdown-server && node pokemon-showdown start --skip-build 8000"
   }
 }

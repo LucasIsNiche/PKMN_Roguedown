@@ -1,44 +1,54 @@
-﻿# PKMN_Roguedown
+# PKMN_Roguedown
 
-Code name for a planned multiplayer roguelike built around Pokémon Showdown.
+An early multiplayer roguelike project built around Pokémon Showdown.
 
-This starter serves a Vite-built client and a Node.js/Socket.IO server from one
-process. It only verifies HTTP and realtime connectivity; no game or Showdown
-integration has been implemented.
+The repository includes the upstream Pokémon Showdown client and server as
+Git submodules. The first deployment hosts the upstream client and server;
+roguelike-specific changes can be built on top of this setup. Render serves
+the client as a Static Site and runs the battle server as a separate Web
+Service. The client is configured for guest access and connects to the server
+over HTTPS/WebSocket.
 
-## Run locally
+The Showdown client is licensed under AGPL-3.0; the server is licensed under
+MIT. The source for the hosted client must be available to its users. Keep this
+repository public when deploying the client.
 
-Requires Node.js 22 or later.
+## Local build
 
-In Windows PowerShell, use `npm.cmd` to avoid the blocked `npm.ps1` shim:
+Requires Git and Node.js 24.12 or later. In PowerShell, use `npm.cmd` if the
+execution policy blocks `npm`.
+
+Initialize the upstream repositories:
 
 ```powershell
-npm.cmd ci
-npm.cmd run build
-npm.cmd start
+git submodule update --init --recursive
 ```
 
-On macOS/Linux, use `npm` instead of `npm.cmd`.
+Build the client for a local Showdown server:
 
-Open `http://localhost:3000`. The page reports whether its Socket.IO connection
-is active. The health endpoint is `http://localhost:3000/healthz`.
+```powershell
+$env:SHOWDOWN_SERVER_HOST = "localhost"
+npm.cmd run build:client
+```
 
-## Deploy to Render
+In a second terminal, build and start the server:
 
-1. Push this project to a Git repository supported by Render.
-2. In the Render Dashboard, use the workspace-level **+ New > Blueprint**
-   action. Do not use **Create new service** from the project overview.
-3. Connect this repository and select the branch containing `render.yaml`.
-   The Blueprint assigns its web service to the `PKMN_Roguedown` project's
-   `production` environment on the Free plan. Each commit pushed to that
-   branch triggers a Render deploy.
-4. Review the proposed changes before deploying. The Free service can spin down
-   after 15 minutes without inbound traffic and may take about a minute to wake
-   when a new request arrives. It is not always-on.
-5. After deployment, open the generated `onrender.com` URL. The page should
-   show that the realtime server is connected.
+```powershell
+npm.cmd run build:server
+npm.cmd run start:server
+```
 
-The server binds to `0.0.0.0` using Render's `PORT` environment variable, serves
-the built client, and exposes `/healthz` for deploy health checks. The starter
-keeps no game or player state; add persistent storage before relying on it for
-real multiplayer sessions.
+## Render
+
+The Blueprint creates two services in the `PKMN_Roguedown/production`
+environment:
+
+- `pkmn-roguedown-client` is the URL players open. It serves the Showdown
+  client and uses the server hostname supplied by the Blueprint.
+- `pkmn-roguedown` runs the Showdown server and accepts the client's
+  WebSocket connection.
+
+Open the Static Site URL to use the client. Both services redeploy when
+changes are pushed to the linked branch. The server uses Render's Free plan,
+which can sleep after 15 minutes without inbound traffic; waking it can take
+about a minute and may interrupt active battles.

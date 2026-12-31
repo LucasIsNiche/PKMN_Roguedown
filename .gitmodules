@@ -1,0 +1,6 @@
+[submodule "showdown-client"]
+	path = showdown-client
+	url = https://github.com/smogon/pokemon-showdown-client.git
+[submodule "showdown-server"]
+	path = showdown-server
+	url = https://github.com/smogon/pokemon-showdown.git
