@@ -52,3 +52,7 @@ Open the Static Site URL to use the client. Both services redeploy when
 changes are pushed to the linked branch. The server uses Render's Free plan,
 which can sleep after 15 minutes without inbound traffic; waking it can take
 about a minute and may interrupt active battles.
+
+Open client tabs check for updates every minute and when the tab becomes
+active. When a newer build is available, a centered prompt lets players
+reload the latest version.

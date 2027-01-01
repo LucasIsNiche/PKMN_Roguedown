@@ -1,0 +1,46 @@
+.roguedown-update-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgb(0 0 0 / 72%);
+}
+
+.roguedown-update-dialog {
+  width: min(100%, 25rem);
+  padding: 2rem;
+  border: 1px solid #4b6477;
+  border-radius: 0.75rem;
+  background: #101820;
+  color: #f5f7fa;
+  text-align: center;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 45%);
+}
+
+.roguedown-update-dialog h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.75rem;
+}
+
+.roguedown-update-button {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #f5ca45;
+  color: #101820;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.roguedown-update-button:hover {
+  background: #ffda68;
+}
+
+.roguedown-update-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}

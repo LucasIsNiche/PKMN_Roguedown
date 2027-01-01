@@ -1,4 +1,5 @@
 import { cp, copyFile, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
 import path from "node:path";
 
 const repoRoot = process.cwd();
@@ -39,6 +40,7 @@ for (const filename of ["coil.json", "colors.json", "config-test.js", "config.js
 }
 
 const localServer = serverHost === "localhost" || serverHost === "127.0.0.1";
+const buildId = randomUUID();
 const serverConfig = {
   id: "roguedown",
   host: serverHost,
@@ -56,4 +58,22 @@ const indexWithServerConfig = indexHtml.replace(
   configScriptPattern,
   match => `${match}\n\t<script defer src="/config/config-roguedown.js"></script>`
 );
-await writeFile(path.join(publishDirectory, "index.html"), indexWithServerConfig);
+const updateAssets = [
+  `<link rel="stylesheet" href="/roguedown-update.css?v=${buildId}">`,
+  `<meta name="roguedown-build" content="${buildId}">`,
+  `<script defer src="/roguedown-update.js?v=${buildId}"></script>`
+].join("\n\t");
+const updatedIndex = indexWithServerConfig.replace("</head>", `\t${updateAssets}\n</head>`);
+if (updatedIndex === indexWithServerConfig) {
+  throw new Error("The Showdown client index has no closing head tag.");
+}
+
+await copyFile(
+  path.join(repoRoot, "scripts", "roguedown-update.js"),
+  path.join(publishDirectory, "roguedown-update.js")
+);
+await copyFile(
+  path.join(repoRoot, "scripts", "roguedown-update.css"),
+  path.join(publishDirectory, "roguedown-update.css")
+);
+await writeFile(path.join(publishDirectory, "index.html"), updatedIndex);
