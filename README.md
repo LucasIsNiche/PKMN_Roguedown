@@ -3,8 +3,8 @@
 An early multiplayer roguelike project built around Pokémon Showdown.
 
 The repository includes the upstream Pokémon Showdown client and server as
-Git submodules. The first deployment hosts the upstream client and server;
-roguelike-specific changes can be built on top of this setup. Render serves
+Git submodules. The first deployment hosts the upstream client and server with
+one Gen 9 Roguedown format and Terastallization disabled. Render serves
 the client as a Static Site and runs the battle server as a separate Web
 Service. The client is configured for guest access and connects to the server
 over HTTPS/WebSocket.

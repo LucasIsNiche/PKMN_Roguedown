@@ -7,7 +7,7 @@
     "node": ">=24.12.0"
   },
   "scripts": {
-    "build:client": "npm ci --prefix showdown-client && node showdown-client/build && node scripts/prepare-showdown-client.mjs",
+    "build:client": "node scripts/build-showdown-client.mjs",
     "build:server": "node scripts/build-showdown-server.mjs",
     "start:server": "cd showdown-server && node pokemon-showdown start --skip-build 8000"
   }
